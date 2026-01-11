@@ -1,0 +1,159 @@
+
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+
+pcall(function()
+    CoreGui.ZansLaggerV2:Destroy()
+end)
+
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ZansLaggerV2"
+gui.ResetOnSpawn = false
+gui.Parent = CoreGui
+
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 420, 0, 280)
+main.Position = UDim2.new(0.5, -210, 0.5, -140)
+main.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 16)
+
+
+local stroke = Instance.new("UIStroke")
+stroke.Parent = main
+stroke.Color = Color3.fromRGB(70,70,70)
+stroke.Thickness = 1
+
+
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Position = UDim2.new(0, 18, 0, 18)
+title.Size = UDim2.new(1, -36, 0, 34)
+title.BackgroundTransparency = 1
+title.Text = "Zans Lagger v2"
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 26
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.TextColor3 = Color3.new(1,1,1)
+title.TextTransparency = 1
+
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Parent = main
+subtitle.Position = UDim2.new(0, 18, 0, 52)
+subtitle.Size = UDim2.new(1, -36, 0, 18)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "premium version loaded"
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 14
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.TextColor3 = Color3.fromRGB(150,150,150)
+subtitle.TextTransparency = 1
+
+
+local discordLabel = Instance.new("TextLabel")
+discordLabel.Parent = main
+discordLabel.Position = UDim2.new(0, 18, 0, 70)
+discordLabel.Size = UDim2.new(1, -36, 0, 14)
+discordLabel.BackgroundTransparency = 1
+discordLabel.Text = "discord.gg/6BufZAeaMn"
+discordLabel.Font = Enum.Font.Gotham
+discordLabel.TextSize = 12
+discordLabel.TextXAlignment = Enum.TextXAlignment.Left
+discordLabel.TextColor3 = Color3.fromRGB(150,150,150)
+discordLabel.TextTransparency = 1
+
+-- Status
+local status = Instance.new("TextLabel")
+status.Parent = main
+status.Position = UDim2.new(0, 18, 0, 88) -- moved down to fit Discord label
+status.Size = UDim2.new(1, -36, 0, 18)
+status.BackgroundTransparency = 1
+status.Text = "Thank you for supporting"
+status.Font = Enum.Font.GothamMedium
+status.TextSize = 14
+status.TextXAlignment = Enum.TextXAlignment.Left
+status.TextColor3 = Color3.fromRGB(170,170,170)
+status.TextTransparency = 1
+
+-- Button creator
+local function createButton(text, y, color)
+    local btn = Instance.new("TextButton")
+    btn.Parent = main
+    btn.Position = UDim2.new(0, 18, 0, y)
+    btn.Size = UDim2.new(1, -36, 0, 46)
+    btn.BackgroundColor3 = color
+    btn.Text = text
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 18
+    btn.TextColor3 = Color3.new(1,1,1)
+    btn.AutoButtonColor = false
+    btn.BackgroundTransparency = 1
+    btn.TextTransparency = 1
+
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 12)
+
+    local baseSize = btn.Size
+
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.15), {
+            BackgroundColor3 = color:Lerp(Color3.new(1,1,1),0.12)
+        }):Play()
+    end)
+
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.15), {
+            BackgroundColor3 = color
+        }):Play()
+    end)
+
+    btn.MouseButton1Down:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.08), {
+            Size = baseSize - UDim2.new(0,0,0,4)
+        }):Play()
+    end)
+
+    btn.MouseButton1Up:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.12, Enum.EasingStyle.Back), {
+            Size = baseSize
+        }):Play()
+    end)
+
+    return btn
+end
+
+local lagBtn = createButton("Lag Em", 110, Color3.fromRGB(65,120,255))
+local resetBtn = createButton("Reset", 166, Color3.fromRGB(200,70,70))
+
+
+main.Size = UDim2.new(0,0,0,0)
+TweenService:Create(main, TweenInfo.new(0.4, Enum.EasingStyle.Back), {
+    Size = UDim2.new(0,420,0,280)
+}):Play()
+
+task.wait(0.25)
+TweenService:Create(title, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+task.wait(0.15)
+TweenService:Create(subtitle, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+task.wait(0.15)
+TweenService:Create(discordLabel, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+task.wait(0.15)
+TweenService:Create(status, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+
+task.wait(0.25)
+for _,b in ipairs({lagBtn, resetBtn}) do
+    TweenService:Create(b, TweenInfo.new(0.3), {
+        BackgroundTransparency = 0,
+        TextTransparency = 0
+    }):Play()
+    task.wait(0.12)
+end
+
+status.Text = "Status: Ready"
